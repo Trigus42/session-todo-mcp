@@ -1,0 +1,23 @@
+[project]
+name = "todo-mcp"
+version = "0.1.0"
+description = "A session-scoped TODO management MCP server"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "aiosqlite>=0.22.1",
+    "greenlet>=3.5.0",
+    "hatchling>=1.29.0",
+    "mcp>=1.27.1",
+    "sqlalchemy>=2.0.49",
+]
+
+[project.scripts]
+todo-mcp = "todo_mcp.server:mcp.run"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/todo_mcp"]
